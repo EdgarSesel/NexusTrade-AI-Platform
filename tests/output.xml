@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<robot generator="Robot 7.4.1 (Python 3.12.2 on win32)" generated="2026-01-16T15:36:49.382596" rpa="false" schemaversion="5">
+<suite id="s1" name="System Test" source="C:\Users\edgar\NexusTrade\tests\system_test.robot">
+<test id="s1-t1" name="Verify Backend Is Alive And AI Responds" line="9">
+<kw name="Create Session" owner="RequestsLibrary">
+<msg time="2026-01-16T15:36:49.490864" level="INFO">Creating Session using : alias=nexus, url=http://localhost:8000, headers={},                     cookies={}, auth=None, timeout=None, proxies=None, verify=False,                     debug=0 </msg>
+<arg>nexus</arg>
+<arg>${BASE_URL}</arg>
+<doc>Create Session: create a HTTP session to a server</doc>
+<status status="PASS" start="2026-01-16T15:36:49.490864" elapsed="0.000000"/>
+</kw>
+<kw name="GET On Session" owner="RequestsLibrary">
+<msg time="2026-01-16T15:36:54.371449" level="INFO">GET Request : url=http://localhost:8000/analyze 
+ path_url=/analyze 
+ headers={'User-Agent': 'python-requests/2.32.5', 'Accept-Encoding': 'gzip, deflate, br, zstd', 'Accept': '*/*', 'Connection': 'keep-alive'} 
+ body=None 
+ </msg>
+<msg time="2026-01-16T15:36:54.371449" level="INFO">GET Response : url=http://localhost:8000/analyze 
+ status=200, reason=OK 
+ headers={'date': 'Fri, 16 Jan 2026 13:36:51 GMT', 'server': 'uvicorn', 'content-length': '290', 'content-type': 'application/json'} 
+ body={"data":{"symbol":"AAPL","price":164.19,"volatility":3.34},"ai_analysis":"With a current price of $164.19 and volatility of 3.34, the stock's risk level appears relatively moderate to low, indicating that it has historically remained stable but may experience some fluctuations over time."} 
+ </msg>
+<msg time="2026-01-16T15:36:54.371449" level="INFO">${response} = &lt;Response [200]&gt;</msg>
+<var>${response}</var>
+<arg>nexus</arg>
+<arg>/analyze</arg>
+<doc>Sends a GET request on a previously created HTTP Session.</doc>
+<status status="PASS" start="2026-01-16T15:36:49.490864" elapsed="4.880585"/>
+</kw>
+<kw name="Should Be Equal As Strings" owner="BuiltIn">
+<msg time="2026-01-16T15:36:54.372985" level="INFO">Argument types are:
+&lt;class 'int'&gt;
+&lt;class 'str'&gt;</msg>
+<arg>${response.status_code}</arg>
+<arg>200</arg>
+<doc>Fails if objects are unequal after converting them to strings.</doc>
+<status status="PASS" start="2026-01-16T15:36:54.371449" elapsed="0.001536"/>
+</kw>
+<kw name="Set Variable" owner="BuiltIn">
+<msg time="2026-01-16T15:36:54.372985" level="INFO">${json} = {'data': {'symbol': 'AAPL', 'price': 164.19, 'volatility': 3.34}, 'ai_analysis': "With a current price of $164.19 and volatility of 3.34, the stock's risk level appears relatively moderate to low, ind...</msg>
+<var>${json}</var>
+<arg>${response.json()}</arg>
+<doc>Returns the given values which can then be assigned to a variables.</doc>
+<status status="PASS" start="2026-01-16T15:36:54.372985" elapsed="0.000000"/>
+</kw>
+<kw name="Dictionary Should Contain Key" owner="Collections">
+<arg>${json}</arg>
+<arg>ai_analysis</arg>
+<doc>Fails if ``key`` is not found from ``dictionary``.</doc>
+<status status="PASS" start="2026-01-16T15:36:54.372985" elapsed="0.000000"/>
+</kw>
+<kw name="Log" owner="BuiltIn">
+<msg time="2026-01-16T15:36:54.372985" level="INFO">AI Response was: With a current price of $164.19 and volatility of 3.34, the stock's risk level appears relatively moderate to low, indicating that it has historically remained stable but may experience some fluctuations over time.</msg>
+<arg>AI Response was: ${json['ai_analysis']}</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="PASS" start="2026-01-16T15:36:54.372985" elapsed="0.001543"/>
+</kw>
+<doc>Checks if the backend is running and AI returns a string.</doc>
+<status status="PASS" start="2026-01-16T15:36:49.489350" elapsed="4.885178"/>
+</test>
+<status status="PASS" start="2026-01-16T15:36:49.384120" elapsed="4.990408"/>
+</suite>
+<statistics>
+<total>
+<stat pass="1" fail="0" skip="0">All Tests</stat>
+</total>
+<tag>
+</tag>
+<suite>
+<stat name="System Test" id="s1" pass="1" fail="0" skip="0">System Test</stat>
+</suite>
+</statistics>
+<errors>
+</errors>
+</robot>

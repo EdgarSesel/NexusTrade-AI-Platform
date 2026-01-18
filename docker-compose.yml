@@ -1,0 +1,15 @@
+version: '3.8'
+
+services:
+  # The Python API
+  backend:
+    build: ./backend
+    container_name: nexus_backend
+    ports:
+      - "8000:8000"  # Map Container 8000 to Laptop 8000
+    volumes:
+      - ./backend:/app  # Live Code Reloading (Changes reflect instantly)
+    environment:
+      - OLLAMA_HOST=http://host.docker.internal:11434 # Point to Windows Ollama
+    extra_hosts:
+      - "host.docker.internal:host-gateway" # Magic bridge for Windows/Mac
